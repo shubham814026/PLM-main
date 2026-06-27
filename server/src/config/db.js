@@ -6,6 +6,9 @@ require('dotenv').config();
 // Initialize a new PostgreSQL connection pool configured to use the DATABASE_URL environment variable
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL && (process.env.DATABASE_URL.includes('supabase') || process.env.NODE_ENV === 'production')
+    ? { rejectUnauthorized: false }
+    : false
 });
 
 // Attach a global error listener to the pool to catch logic failures or connection drops
