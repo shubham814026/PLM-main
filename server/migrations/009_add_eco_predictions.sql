@@ -9,4 +9,4 @@ CREATE TABLE IF NOT EXISTS eco_predictions (
   created_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE INDEX idx_eco_predictions_eco ON eco_predictions(eco_id);
+CREATE INDEX IF NOT EXISTS idx_eco_predictions_eco ON eco_predictions(eco_id);
